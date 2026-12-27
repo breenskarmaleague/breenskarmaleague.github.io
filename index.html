@@ -131,7 +131,8 @@ const warn=m=>{$('#warn').textContent=m;$('#warn').hidden=!m};
 const load=(q='Site%20Data&range=A2:BE723',h=0)=>new Promise((ok,no)=>{const s=document.createElement('script'),f='bkl'+Date.now()+Math.random().toString(36).slice(2),end=(g,v)=>{clearTimeout(t);delete window[f];window[f]=()=>{};s.remove();g(v)},t=setTimeout(()=>end(no),15000);
  window[f]=r=>r.status==='error'?end(no):end(ok,r.table.rows);s.onerror=()=>end(no);
  s.src=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=responseHandler:${f}&headers=${h}&sheet=${q}&t=${Date.now()}`;document.head.append(s)});
-const refresh=async()=>{try{const rows=await load(),R=[];for(const r of rows){const v=r.c.map(x=>x?.v==null?'':String(x.v));R[+v[9]]=v}const now=JSON.stringify(R);if(now!==last){read(R);last=now;render()}warn('')}catch{warn(last?"Couldn't get the latest scores. Trying again in a minute.":"The league data isn't loading. Trying again in a minute.")}};
-render();refresh();setInterval(()=>{if(!document.hidden)refresh()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+let busy=false;const refresh=async()=>{if(busy)return;busy=true;try{const rows=await load(),R=[];for(const r of rows){const v=r.c.map(x=>x?.v==null?'':String(x.v));R[+v[9]]=v}const now=JSON.stringify(R);if(now!==last){read(R);last=now;render()}warn('')}catch{warn(last?"Couldn't get the latest scores. Trying again in a minute.":"The league data isn't loading. Trying again in a minute.")}busy=false};
+render();refresh();// Every minute, or every 10 seconds while the draft is live.
+let tick=0;setInterval(()=>{tick++;if(!document.hidden&&(S.status==='Live'||tick%6===0))refresh()},10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 }
 </script></body></html>
