@@ -66,7 +66,7 @@ const RULES=[["Season", ["\u003cb>Regular season:\u003c/b> 12 games each, every 
 {
 const $=s=>document.querySelector(s),main=$('#main'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const S={teams:{},days:{},games:{},people:{},picks:{},moves:[],slots:[],own:[],stars:[]},ids=TEAMS.map(t=>t[0]);let REG=[],last='';
-const num=n=>(Math.round(+n||0)||0).toLocaleString('en-US'),key=u=>u.trim().replace(/^@/,'').toLowerCase();
+const num=n=>(Math.round(+n||0)||0).toLocaleString('en-US'),key=u=>u.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'');
 let STAR=new Set();const star=u=>STAR.has(key(u))?'<span class="star" role="img" aria-label="All-Star" title="All-Star">⭐</span>':'';
 const pl=u=>`<a class="pl" href="#player-${encodeURIComponent(key(u))}">${esc(u)}</a>${star(u)}`,nth=n=>n+(n===1?'st':n===2?'nd':n===3?'rd':'th');
 const tm=id=>{const b=TEAMS.find(t=>t[0]===id);return{id,icon:b[1],color:b[2],name:'',gm:'',...S.teams[id]}};
