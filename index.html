@@ -3,9 +3,9 @@
 <title>Breens Karma League</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Standings, schedule, playoffs and draft for the Breens Karma League on Real.">
-<meta property="og:title" content="Breens Karma League"><meta property="og:description" content="10 teams. 12 games. Top 7 make the playoffs.">
+<meta property="og:image" content="https://breenskarmaleague.github.io/logo.png"><meta property="og:title" content="Breens Karma League"><meta property="og:description" content="10 teams. 12 games. Top 7 make the playoffs.">
 <meta name="theme-color" content="#0d1430">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="icon.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0f1524;--panel:#1a2130;--deep:#0c1220;--head:#131b2e;--line:#2b3448;--ink:#e9ecf3;--dim:#a0aabd;--blue:#7ab2fb;--btn:#2563eb;--green:#4ade80;--red:#f98080;--gold:#facc15;--stone:#a3a2a5}
@@ -14,9 +14,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,
 main{flex:1;width:100%;max-width:1200px;margin:0 auto;padding:0 20px 64px}main.wide{max-width:1376px}a{color:var(--blue)}
 h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.12;margin:0}p{margin:0 0 12px}.dim{color:var(--dim)}.up{color:var(--green)}.down{color:var(--red)}
 :is(a,button,select,input,summary):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-header{background:linear-gradient(#0d1430,#101729);border-bottom:1px solid var(--line);padding:18px 20px 16px}
-.brand{display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;color:var(--ink);font-size:33px;font-weight:800;font-stretch:112%;line-height:1.1}.brand svg{width:80px;height:46px;background:var(--stone);padding:4px 7px;border-radius:8px;flex:none}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:1336px;margin:18px auto 0;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+header{background:linear-gradient(#0d1430,#101729);border-bottom:1px solid var(--line);padding:12px 20px 16px}
+.brand{display:flex;align-items:center;justify-content:center;gap:14px;text-decoration:none;color:var(--ink);font-size:33px;font-weight:800;font-stretch:112%;line-height:1.1}.brand img{width:auto;height:76px;flex:none}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:1336px;margin:12px auto 0;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
 nav a,nav summary{display:block;font-size:15.5px;white-space:nowrap;padding:6px 8px;border-radius:8px;color:var(--ink);text-decoration:none;cursor:pointer;list-style:none;font-weight:500}nav summary::-webkit-details-marker{display:none}nav summary::after{content:"";display:inline-block;border:4px solid transparent;border-top-color:currentColor;margin:0 0 -2px 6px}nav :is(a,summary):hover{background:#ffffff12}nav [aria-current],nav .on>summary{background:#1e3a66;color:#a9cdff}
 nav details{position:relative}nav details div{position:absolute;z-index:9;top:calc(100% + 8px);left:0;min-width:210px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 14px 34px #0009}#menuBtn{display:none}
 #warn{margin:0;background:#fde68a;color:#231a00;padding:10px 16px;text-align:center}
@@ -48,13 +48,12 @@ label{display:inline-flex;align-items:center;gap:9px;font-weight:600}select,inpu
 ol.rules{padding-left:28px;margin:0}ol.rules li{margin-bottom:11px;max-width:78ch;padding-left:6px}ol.rules li::marker{color:var(--blue);font-weight:800}code{display:block;background:var(--deep);border:1px solid var(--line);border-radius:7px;padding:11px 14px;font:15px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);background:#0d1430;text-align:center;padding:24px 20px;color:var(--dim)}
 @media(max-width:1060px){.tiles,.tg,.trs{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr;gap:0}}
-@media(max-width:900px){header{padding:12px 16px}.brand{justify-content:flex-start;font-size:20px;gap:10px;padding-right:90px}.brand svg{width:64px;height:38px}#menuBtn{display:block;position:absolute;top:10px;right:16px;font:inherit;font-weight:700;min-height:42px;padding:0 16px;border-radius:9px;background:#ffffff14;border:1px solid var(--line);color:var(--ink)}nav{display:none;margin-top:12px;padding:8px}nav.open{display:block}nav :is(a,summary){padding:11px 12px}nav details div{position:static;box-shadow:none;border:0;padding:0 0 0 14px}.br{grid-template-columns:1fr;gap:12px}.br>:nth-child(1){order:1}.br>:nth-child(4){order:2}.br>:nth-child(2){order:3}.br>:nth-child(5){order:4}.br>:nth-child(3){order:5}.br>:nth-child(6){order:6}}
+@media(max-width:900px){header{padding:12px 16px}.brand{justify-content:flex-start;font-size:20px;gap:10px;padding-right:90px}.brand img{height:54px}#menuBtn{display:block;position:absolute;top:18px;right:16px;font:inherit;font-weight:700;min-height:42px;padding:0 16px;border-radius:9px;background:#ffffff14;border:1px solid var(--line);color:var(--ink)}nav{display:none;margin-top:12px;padding:8px}nav.open{display:block}nav :is(a,summary){padding:11px 12px}nav details div{position:static;box-shadow:none;border:0;padding:0 0 0 14px}.br{grid-template-columns:1fr;gap:12px}.br>:nth-child(1){order:1}.br>:nth-child(4){order:2}.br>:nth-child(2){order:3}.br>:nth-child(5){order:4}.br>:nth-child(3){order:5}.br>:nth-child(6){order:6}}
 @media(max-width:640px){main{padding:0 14px 48px}.games{grid-template-columns:1fr}.lead{padding:18px}.lead dl{justify-content:flex-start;flex-basis:100%}.lead dl div{padding:0 14px}.lead dl div:first-child{padding-left:0}.stats,.stats.four{grid-template-columns:1fr 1fr;gap:10px}.stats strong{font-size:24px}.hero{padding:22px 14px}.hero .top{flex-direction:column;gap:14px}.av.b{width:84px;height:84px;font-size:44px}th,td{padding:11px 8px;font-size:15px}.box :is(th,td){padding:11px 12px}.pad{padding:14px}.tiles a{justify-content:flex-start;text-align:left}.season{padding:14px 0}.gr{grid-template-columns:44px 1fr auto;gap:9px;padding:10px}.duel .av{display:none}.duel .vsl .av{display:inline-grid}}
 @media(max-width:480px){.tg,.trs{grid-template-columns:1fr}.tr{min-height:130px}}
 .medal{font-size:23px;line-height:1}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bkl" viewBox="137 272 760 416"><path fill="#0B1020" fill-rule="evenodd" d="M142 342H322L362 382V480L332 512L362 544V642L322 682H142ZM222 416V474H286V416ZM222 550V608H286V550Z"/><path fill="#0B1020" d="M402 342H482V682H402ZM534 556L584 488L678 682H590ZM722 342H802V608H892V682H722Z"/><path fill="#15803D" d="M482 498L594 349L554 320L690 278V420L650 391L482 615Z"/></symbol></svg>
-<header><a class="brand" href="#home"><svg viewBox="0 0 760 416" aria-hidden="true"><use href="#bkl"/></svg>Breens Karma League</a><button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"></nav></header>
+<header><a class="brand" href="#home"><img src="logo.png" width="480" height="421" alt="">Breens Karma League</a><button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Main"></nav></header>
 <p id="warn" role="status" hidden></p><main id="main"></main>
 <footer>@cg on Real</footer>
 <script>
