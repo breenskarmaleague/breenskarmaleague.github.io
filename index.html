@@ -215,10 +215,10 @@ const read=R=>{const c=(r,i)=>(R[r]?.[i]??'').trim(),n=s=>s===''||isNaN(s)?null:
  const D={},K={},sl=[];for(let i=0;i<12;i++)D[i+1]={date:c(i,31)};
  for(let r=0;r<300;r++){const p=n(c(r,39)),t=byName[c(r,40).toLowerCase()],w=c(r,41).replace(/^@/,'');if(!p||!t)continue;sl[p-1]=t;if(w)K[p]={team:t,who:w}}
  const M=[];for(let r=0;r<500;r++)if(c(r,44))M.push({at:c(r,43),text:c(r,44)});
- const own=[];for(let r=0;r<210;r++){const o=byName[c(r,50).toLowerCase()],w=byName[c(r,51).toLowerCase()];if(o&&w)own.push({season:c(r,48),round:+c(r,49),orig:o,owner:w,prot:c(r,52)})}
+ const own=[];for(let r=0;r<210;r++){const o=byName[c(r,50).toLowerCase()],w=byName[c(r,51).toLowerCase()];if(o&&w&&!(c(r,48)==='S1'&&+c(r,49)>5))own.push({season:c(r,48),round:+c(r,49),orig:o,owner:w,prot:c(r,52)})}
  if(!Object.values(P).some(p=>p.team&&!p.gm))for(const k of Object.values(K)){const x=key(k.who);P[x]={u:k.who,...P[x],team:k.team}}
  const st=[];for(let r=0;r<16;r++)if(c(r,55))st.push(c(r,55).replace(/^@/,''));
- REG=reg;Object.assign(S,{own,stars:st,starDate:c(0,56),status:c(0,45),teams:T,people:P,games:G,days:D,picks:K,slots:sl,moves:M})};
+ REG=reg;Object.assign(S,{own,stars:st,starDate:c(0,56),status:c(0,45),teams:T,people:P,games:G,days:D,picks:K,slots:sl.slice(0,50),moves:M})};
 const warn=m=>{$('#warn').textContent=m;$('#warn').hidden=!m};
 const load=(q='Site%20Data&range=A2:BL723',h=0)=>new Promise((ok,no)=>{const s=document.createElement('script'),f='bkl'+Date.now()+Math.random().toString(36).slice(2),end=(g,v)=>{clearTimeout(t);delete window[f];window[f]=()=>{};s.remove();g(v)},t=setTimeout(()=>end(no),15000);
  window[f]=r=>r.status==='error'?end(no):end(ok,r.table.rows);s.onerror=()=>end(no);
